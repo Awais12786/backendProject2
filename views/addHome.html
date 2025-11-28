@@ -1,0 +1,137 @@
+ <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Home | Airbnb Clone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Roboto', sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(to right, #f0f2f5, #ffffff);
+        padding: 20px;
+      }
+
+      .container {
+        background: #fff;
+        padding: 40px 30px;
+        border-radius: 15px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 500px;
+        text-align: center;
+        animation: fadeIn 1s ease forwards;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        color: #333;
+        animation: slideDown 0.8s ease forwards;
+      }
+
+      p {
+        color: #666;
+        margin-bottom: 30px;
+        animation: fadeIn 1.2s ease forwards;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        animation: fadeIn 1.4s ease forwards;
+      }
+
+      input[type="text"] {
+        padding: 12px 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      input[type="text"]:focus {
+        outline: none;
+        border-color: #ff5a5f;
+        box-shadow: 0 4px 15px rgba(255,90,95,0.2);
+      }
+
+      button {
+        padding: 12px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: #fff;
+        background-color: #ff5a5f;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      button:hover {
+        background-color: #ff7b7f;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(255,90,95,0.3);
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-top: 25px;
+        color: #333;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .back-link:hover {
+        color: #ff5a5f;
+      }
+
+      /* Animations */
+      @keyframes fadeIn {
+        0% { opacity: 0; }
+        100% { opacity: 1; }
+      }
+
+      @keyframes slideDown {
+        0% { opacity: 0; transform: translateY(-30px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        .container {
+          padding: 30px 20px;
+        }
+
+        h1 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Add Home</h1>
+      <p>Fill out the form to add a new home listing.</p>
+
+      <form action="/host/submit-home" method="post">
+        <input type="text" name="homeName" placeholder="Enter Home Name" required>
+        <button type="submit">Submit Home</button>
+      </form>
+
+      <a class="back-link" href="/">← Go Back</a>
+    </div>
+  </body>
+  </html>
